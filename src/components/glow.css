@@ -1,0 +1,10 @@
+@property --angle { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+@keyframes glow-spin { to { --angle: 360deg; } }
+.glow::before {
+  content: ""; position: absolute; inset: 0; z-index: 20; padding: 1px; border-radius: inherit; pointer-events: none;
+  background: conic-gradient(from var(--angle), transparent 0 55%, var(--color-violet), var(--color-cyan), transparent);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  opacity: .3; animation: glow-spin 7s linear infinite; transition: opacity .3s;
+}
+.glow:hover::before { opacity: 1; }
